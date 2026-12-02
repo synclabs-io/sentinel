@@ -9,6 +9,7 @@ export const config = cleanEnv(process.env, {
         choices: ['debug', 'info', 'warn', 'error'],
         default: 'debug',
     }),
+    CORS_ORIGIN: str({ default: "http://localhost:5173" }),
     SERVER_HOSTNAME: str({ default: "0.0.0.0" }),
     SERVER_PORT: port({ default: 8080 }),
 
@@ -22,4 +23,6 @@ export const config = cleanEnv(process.env, {
         default: "redis://localhost:6379",
     }),
     SESSION_TTL_SECONDS: num({ default: 60 * 60 * 24 * 7 }),
+
+    ORPC_LINK: str({ default: "http://localhost:3000/rpc" })
 });
