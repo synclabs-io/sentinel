@@ -20,5 +20,6 @@ export const config = cleanEnv(process.env, {
     REDIS_URL: url({
         desc: "Redis connection string",
         default: "redis://localhost:6379",
-    })
-})
+    }),
+    SESSION_TTL_SECONDS: num({ default: 60 * 60 * 24 * 7 }),
+});
