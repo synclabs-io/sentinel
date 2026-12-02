@@ -4,12 +4,25 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "typecheck": "bun check"
+    "typecheck": "bun check",
+    "dev": "bun --watch src/app/index.ts"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "^1.4.5",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11"
   },
   "peerDependencies": {
     "typescript": "^7"
+  },
+  "dependencies": {
+    "@orpc/client": "^1.17.3",
+    "@orpc/server": "^1.17.3",
+    "drizzle-orm": "^0.45.4",
+    "elysia": "^1.4.32",
+    "envalid": "^9.0.0",
+    "ioredis": "^6.1.1",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
   }
 }

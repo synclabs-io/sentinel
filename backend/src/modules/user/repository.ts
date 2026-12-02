@@ -3,7 +3,12 @@ import { users, type DBUser, type NewDBUsers } from "@/libs/db/schemas";
 import { eq } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 
-export class UserRepository {
+export interface IUserRepository {
+    create(user: NewDBUsers): Promise<DBUser>;
+    findByUsername(username: string): Promise<DBUser | null>;
+}
+
+export class UserRepository implements IUserRepository {
     constructor(private db: NodePgDatabase<DBSchema>) {}
 
     async create(user: NewDBUsers): Promise<DBUser> {
