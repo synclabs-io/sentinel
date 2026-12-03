@@ -1,4 +1,4 @@
-import { userRouter } from "@/modules/user/router";
+import { userRouter } from "../../modules/user/router";
 import { os } from "@orpc/server";
 
 export const appRouter = os.router({

@@ -13,6 +13,12 @@ export class Token {
         return new Token(raw, hash);
     }
 
+    static fromToken(token: string): Token {
+        const hash = createHash('sha256').update(token).digest('hex')
+
+        return new Token(token, hash)
+    }
+
     verify(hash: string): boolean {
         const a = Buffer.from(this.hash, "hex")
         const b = Buffer.from(hash, "hex")
